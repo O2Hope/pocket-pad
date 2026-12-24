@@ -606,3 +606,25 @@ dialog {
   height: 18px;
   accent-color: var(--blue);
 }
+
+.stage .tabs button {
+  flex: auto;
+}
+.stylus {
+  width: min(92%, 60vh, 580px);
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  outline: 6px solid white;
+  box-shadow: 0 5px 22px #28557836;
+  margin: 10px auto;
+}
+.stylus strong {
+  background: #edf9ff;
+  padding: 6px 12px;
+  border-radius: 12px;
+  pointer-events: none;
+}

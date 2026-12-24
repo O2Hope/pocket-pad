@@ -50,6 +50,7 @@ struct Engine {
     session: Option<Session>,
     profile: Profile,
     contact: Option<usize>,
+    stylus: Option<([u16; 2], Instant)>,
     last: Option<Instant>,
     opening_menu: bool,
     wait_for_b_up: bool,
@@ -64,6 +65,7 @@ impl Engine {
         self.status.title.clear();
         self.status.confirmed = false;
         self.status.paused = false;
+        self.stylus = None;
         self.opening_menu = false;
         self.wait_for_b_up = false;
         self.status.error.clear();
@@ -102,6 +104,7 @@ impl Engine {
             return;
         }
         self.status.paused = paused;
+        self.stylus = None;
         self.opening_menu = false;
         self.contact = None;
         self.wait_for_b_up = true;
@@ -129,6 +132,7 @@ impl Engine {
             // never pass B or other controls through during the transition.
             self.opening_menu = true;
             self.status.paused = true;
+            self.stylus = None;
             self.contact = None;
             let mut shortcut = RELEASE;
             shortcut[0] &= !MENU;
@@ -142,7 +146,21 @@ impl Engine {
             self.wait_for_b_up = words[0] & B == 0;
             words[0] |= B;
         }
+        // Live stylus overrides mapped points without disturbing physical controls.
+        if let Some((point, updated)) = self.stylus {
+            if updated.elapsed() < Duration::from_millis(750) {
+                words[1] = touch_word(point);
+            } else {
+                self.stylus = None;
+            }
+        }
         words
+    }
+    fn touch(&mut self, point: Option<[u16; 2]>) {
+        if self.session.is_some() && !self.status.paused {
+            self.stylus = point.map(|p| (p, Instant::now()));
+            self.send();
+        }
     }
     fn send(&mut self) {
         if self.session.is_none() {
@@ -201,6 +219,10 @@ fn status() -> Status {
 #[tauri::command]
 fn stop() {
     engine().stop()
+}
+#[tauri::command]
+fn touch(point: Option<[u16; 2]>) {
+    engine().touch(point)
 }
 #[tauri::command]
 fn pause(paused: bool) {
@@ -353,7 +375,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            status, connect, pair, dim, stop, pause, apply, load, save
+            status, connect, pair, dim, stop, touch, pause, apply, load, save
         ])
         .build(tauri::generate_context!())
         .expect("Pocket Pad failed to start")
@@ -433,6 +455,38 @@ mod tests {
         assert_eq!(read(), bytes(RELEASE));
         e.sample("Xbox", held);
         assert_eq!(read()[0], 0xfd);
+    }
+    #[test]
+    fn live_touch() {
+        let mut e = Engine::default();
+        e.attach(Ipv4Addr::LOCALHOST, 4950, None).unwrap();
+        e.touch(Some([160, 120]));
+        assert_eq!(e.guarded_input()[1], 0x17ff7ff);
+        e.sample(
+            "pad",
+            Pad {
+                bits: 3,
+                ..Default::default()
+            },
+        );
+        e.profile.map[1] = 14;
+        e.touch(Some([320, 240]));
+        let w = e.guarded_input();
+        assert_eq!(w[0], 0xffe);
+        assert_eq!(w[1], touch_word([319, 239]));
+        e.touch(None);
+        assert_eq!(e.guarded_input()[1], 0x17ff7ff);
+        e.sample("", Pad::default());
+        e.stylus = Some(([0, 0], Instant::now() - Duration::from_secs(1)));
+        assert_eq!(e.guarded_input(), RELEASE);
+        e.touch(Some([0, 0]));
+        e.pause(true);
+        e.touch(Some([1, 1]));
+        e.pause(false);
+        assert_eq!(e.guarded_input(), RELEASE);
+        e.touch(Some([0, 0]));
+        e.stop();
+        assert_eq!(e.guarded_input(), RELEASE);
     }
     #[test]
     fn loopback() {

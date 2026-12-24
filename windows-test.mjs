@@ -20,9 +20,13 @@ assert(host, "Need a local private IPv4 address to test the native sender.");
 const socket = createSocket("udp4");
 socket.bind(4950, host);
 await once(socket, "listening");
-let received = 0;
+let received = 0,
+  touch = 0;
 socket.on("message", (msg, peer) => {
-  if (peer.address === host && msg.length === 20) received++;
+  if (peer.address === host && msg.length === 20) {
+    received++;
+    touch = msg.readUInt32LE(4);
+  }
 });
 const listener = createServer();
 listener.listen(0, "127.0.0.1");
@@ -74,6 +78,20 @@ try {
   await page.getByText("Stop", { exact: true }).waitFor();
   await wait(600);
   assert(received > 5, "No native stream");
+  await page.getByRole("button", { name: "Touch screen", exact: true }).click();
+  const surface = page.getByLabel("3DS touch screen");
+  await surface.scrollIntoViewIfNeeded();
+  const r = await surface.boundingBox();
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await page.mouse.down();
+  await wait(1000);
+  assert.equal(touch >>> 24, 1, "hold");
+  await page.mouse.move(r.x - 5, r.y - 5);
+  await wait(100);
+  assert.equal(touch, 0x1000000, "drag to top left");
+  await page.mouse.up();
+  await wait(100);
+  assert.equal(touch, 0x2000000, "release");
   await page.getByText("Pause", { exact: true }).click();
   await page.getByText("Input paused", { exact: true }).waitFor();
   await page.getByText("Resume", { exact: true }).click();

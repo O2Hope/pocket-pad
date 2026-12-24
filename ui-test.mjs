@@ -33,6 +33,18 @@ try {
         ),
       ),
     );
+    await button("Touch screen").click();
+    const surface = page.getByLabel("3DS touch screen");
+    await surface.scrollIntoViewIfNeeded();
+    const r = await surface.boundingBox();
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    await page.mouse.down();
+    await surface.locator("i").waitFor();
+    await page.mouse.move(r.x + r.width + 5, r.y - 5);
+    await page.getByText(/X 319 +Y 0/).waitFor();
+    await page.mouse.up();
+    await surface.locator("i").waitFor({ state: "detached" });
+    await button("Controller").click();
     await button("Map Y").click();
     await page.getByLabel("Maps to").selectOption({ label: "Touch" });
     await button("Bind touch point").click({ position: { x: 50, y: 50 } });

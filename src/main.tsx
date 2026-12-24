@@ -1,3 +1,4 @@
+import { Touch, pointAt } from "./Touch";
 import logo from "../icon.svg";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -97,6 +98,7 @@ function App() {
     [ready, readySet] = useState(false),
     [s, status] = useState(blank),
     [sel, pick] = useState(0),
+    [screen, setScreen] = useState(false),
     [tab, view] = useState(0),
     [modal, open] = useState(""),
     [err, error] = useState(""),
@@ -435,25 +437,7 @@ function App() {
             className="screen"
             aria-label="Bind touch point"
             onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              const point = e.detail
-                ? [
-                    Math.max(
-                      0,
-                      Math.min(
-                        319,
-                        Math.floor((320 * (e.clientX - r.left)) / r.width),
-                      ),
-                    ),
-                    Math.max(
-                      0,
-                      Math.min(
-                        239,
-                        Math.floor((240 * (e.clientY - r.top)) / r.height),
-                      ),
-                    ),
-                  ]
-                : [160, 120];
+              const point = e.detail ? pointAt(e) : [160, 120];
               edit({
                 touch: p.touch.map((a, i) => (i === sel ? point : a)),
                 map: p.map.map((a, i) => (i === sel ? 14 : a)),
@@ -530,12 +514,29 @@ function App() {
                 <Activity />
               </button>
             </div>
-            <div className="illustration">
-              <Controller selected={sel} pick={choose} {...s.pad} />
+            <div className="tabs" aria-label="Input view">
+              <button aria-pressed={!screen} onClick={() => setScreen(false)}>
+                Controller
+              </button>
+              <button aria-pressed={screen} onClick={() => setScreen(true)}>
+                Touch screen
+              </button>
             </div>
-            <div className="tip">
-              <MousePointer2 /> Select a button to change its mapping
-            </div>
+            {screen ? (
+              <Touch
+                active={live && !s.paused && !modal && !pocket}
+                report={report}
+              />
+            ) : (
+              <>
+                <div className="illustration">
+                  <Controller selected={sel} pick={choose} {...s.pad} />
+                </div>
+                <div className="tip">
+                  <MousePointer2 /> Select a button to change its mapping
+                </div>
+              </>
+            )}
           </div>
           <aside>
             <h2>

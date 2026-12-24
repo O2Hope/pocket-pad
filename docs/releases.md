@@ -7,7 +7,7 @@ Every push to main starts a desktop build, including documentation changes. Each
 ## Release checks
 
 1. Restore Node and Rust dependencies. Generate icons. Run the Rust sender and portable C protocol tests on each desktop runner. Run the responsive UI suite on Windows.
-2. Build Windows x64 NSIS, macOS Intel DMG and Linux x64 AppImage. Check startup on each runner. The macOS signature is ad hoc. Packages do not carry verified publisher identities.
+2. Build Windows x64 NSIS, macOS Apple silicon DMG and Linux x64 AppImage. Check startup on each runner. The macOS signature is ad hoc. Packages do not carry verified publisher identities.
 3. After all jobs pass, the release job gathers the three fixed filenames and computes SHA256SUMS. It publishes a draft against the push commit, then makes it public. Only a run for the current main head requests latest status.
 4. Confirm the tag, commit, assets, hashes, and [download links](https://o2hope.github.io/pocket-pad/). Complete [physical verification](verification.md) separately. Automatic checks cannot certify Bluetooth or console compatibility.
 

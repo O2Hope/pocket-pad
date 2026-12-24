@@ -15,7 +15,7 @@
 | Platform | Package | Compatibility |
 | --- | --- | --- |
 | Windows | [x64 installer](https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-Windows-x64.exe) | WebView2 and an XInput controller |
-| macOS | [Intel disk image](https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-macOS-x64-beta.dmg) | Beta. Apple silicon requires Rosetta. |
+| macOS | [Apple silicon disk image](https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-macOS-arm64-beta.dmg) | Beta. |
 | Linux | [x64 AppImage](https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-Linux-x64-beta.AppImage) | Beta. Allow the file to run as a program. |
 
 Packages lack publisher certificates. Compare your file with [SHA256SUMS](https://github.com/O2Hope/pocket-pad/releases/latest/download/SHA256SUMS) on the release page. The checksums cover the exact files tested in the release workflow.
@@ -34,6 +34,7 @@ Packages lack publisher certificates. Compare your file with [SHA256SUMS](https:
 
 - **Button layout.** Match the letters on the Xbox controller or the physical positions on the 3DS. Remap buttons in the diagram.
 - **Game profiles.** Create or duplicate local profiles and switch between them manually.
+- **Touch screen.** Tap, hold or drag with your mouse, pen or finger on a 320 × 240 grid while looking at the 3DS. The grid sends input only.
 - **Touch shortcuts.** Bind a button to a point on the lower screen. Hold it to maintain contact.
 - **Stick calibration.** Tune dead zones, swap sticks and adjust sensitivity.
 - **Connection details.** Inspect detected input and sent packets. Standard Luma does not acknowledge delivery.

@@ -29,6 +29,9 @@ impl Default for Profile {
     }
 }
 pub const RELEASE: [u32; 5] = [0xfff, 0x2000000, 0x7ff7ff, 0x80800081, 0];
+pub fn touch_word([x, y]: [u16; 2]) -> u32 {
+    0x1000000 | ((u32::from(y.min(239)) * 4095 / 240) << 12) | (u32::from(x.min(319)) * 4095 / 320)
+}
 impl Profile {
     fn stick(&self, p: Pad, i: usize) -> (f32, f32) {
         let j = 2 * i;
@@ -62,8 +65,7 @@ impl Profile {
             }
         }
         if let Some(i) = *contact {
-            let [x, y] = self.touch[i].map(u32::from);
-            w[1] = 0x1000000 | ((y.min(239) * 4095 / 240) << 12) | (x.min(319) * 4095 / 320);
+            w[1] = touch_word(self.touch[i]);
         }
         let (x, y) = self.stick(p, self.swap as usize);
         if (x, y) != (0., 0.) {
