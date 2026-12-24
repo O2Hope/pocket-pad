@@ -1,59 +1,57 @@
 # Pocket Pad
 
-A Tauri 2 controller bridge for Luma3DS. Pair a Bluetooth controller in your computer or phone settings. Pocket Pad sends control states over your local network. No account or cloud service is involved.
+[![Desktop builds](https://github.com/O2Hope/pocket-pad/actions/workflows/release.yml/badge.svg)](https://github.com/O2Hope/pocket-pad/actions/workflows/release.yml)
+[![GitHub Pages](https://github.com/O2Hope/pocket-pad/actions/workflows/pages.yml/badge.svg)](https://github.com/O2Hope/pocket-pad/actions/workflows/pages.yml)
+[![Latest release](https://img.shields.io/github/v/release/O2Hope/pocket-pad)](https://github.com/O2Hope/pocket-pad/releases/latest)
 
-![Windows controller mapping screen](docs/windows.png)
+**Play on your Nintendo 3DS with a Bluetooth controller.** Pair the controller with your computer and send button presses over your home network. The game runs on the console. Standard mode needs only Luma3DS on the 3DS.
 
-## Try the Windows build
+**[Try the interactive controller](https://o2hope.github.io/pocket-pad/)** · [Setup guide](https://o2hope.github.io/pocket-pad/guide.html) · [Local guide](docs/guide.md) · [Releases](https://github.com/O2Hope/pocket-pad/releases) · [Report a problem](https://github.com/O2Hope/pocket-pad/issues/new/choose)
 
-Use the x64 installer or standalone executable in the local release directory. Both are unsigned. The standalone app needs Microsoft Edge WebView2. No companion module is necessary.
+![Pocket Pad on Windows showing the interactive gamepad and button editor](docs/windows.png)
 
-1. Pair an Xbox Series X|S controller with Windows. Disconnect other controllers for this first test. Press a face button and check that it lights up.
-2. Put the computer and the 3DS on the same trusted local network. Ethernet on the computer is fine. Guest Wi-Fi can isolate devices.
-3. In a 3DS-mode game press L + Down + Select. Choose **Miscellaneous options → Start InputRedirection** in Rosalina. Note the console's IPv4 address and press **B on the 3DS itself** until the game is visible again. Repeat after a cold boot.
-4. Choose **Match labels** for Xbox A → 3DS A or **Match positions** for Xbox B → 3DS A. Change this later under Buttons.
-5. Choose **Connect 3DS → Standard**, enter the address, confirm Rosalina is closed and start sending. Confirm a press and release in a game. Standard Luma has no acknowledgement. “Sending” only means the client is sending packets.
-6. Use **Stop** before leaving. Stop InputRedirection on the console when finished. If a button sticks after network loss, stop redirection in Rosalina. Standard mode has no sender authentication. Keep UDP 4950 on a trusted private network.
+## Download
 
-## Returning to Rosalina
+| Platform | Package | Compatibility |
+| --- | --- | --- |
+| Windows | [x64 installer](https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-Windows-x64.exe) | WebView2 and an XInput controller |
+| macOS | [Intel disk image](https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-macOS-x64-beta.dmg) | Beta. Apple silicon requires Rosetta. |
+| Linux | [x64 AppImage](https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-Linux-x64-beta.AppImage) | Beta. Allow the file to run as a program. |
 
-Using a redirected B to close the top-level menu can freeze the console. This matches [Luma3DS issue 1852](https://github.com/LumaTeam/Luma3DS/issues/1852). The [menu code](https://github.com/LumaTeam/Luma3DS/blob/v13.5/sysmodules/rosalina/source/menu.c#L598-L601) waits for B to be released. Standard Luma does not report menu visibility.
+Packages lack publisher certificates. Compare your file with [SHA256SUMS](https://github.com/O2Hope/pocket-pad/releases/latest/download/SHA256SUMS) on the release page. The checksums cover the exact files tested in the release workflow.
 
-- **Opening with console buttons or a custom shortcut** — Press Pause in Pocket Pad first. While paused, the client sends only released controls.
-- **Opening with the controller** — Pocket Pad recognizes the mapped L + Down + Select shortcut. It sends that shortcut alone while held, then pauses input. This also applies if a game uses the same combination.
-- Close Rosalina with the console's physical B button, then choose Resume in Pocket Pad. If a controller button mapped to 3DS B was held during startup or resume, release it before pressing it again.
+## Start playing
 
-## Controls
+1. Pair the controller in Bluetooth settings and press a button. Check that it lights up in Pocket Pad.
+2. Connect both devices to the same trusted network. On your 3DS press **L + Down + Select**, then choose **Miscellaneous options → Start InputRedirection**. Note the IP address.
+3. **Press B on the 3DS itself until the menu closes.** In Pocket Pad choose **Connect 3DS → Standard**, enter the address and start sending.
+4. Test a press and release in a game. Select **Stop** and disable InputRedirection when you finish.
 
-- Select a button on the illustration or use the button list. All 16 digital inputs can be reassigned. Home and Power are intentionally excluded. Analog triggers become digital controls.
-- With both sticks resting, use **Sticks → Calibrate at rest**. Adjust either dead zone, change sensitivity or swap Circle Pad and C-stick. Test extended controls with software that supports them.
-- Select a source button and tap the lower-screen grid in **Touch**. The first held contact wins. There is no screen streaming.
-- The header settings button creates or duplicates local game profiles. Choose them manually with standard Luma. The experimental receiver can supply a title ID for linking a game to a profile. The app saves settings in SQLite in its app data directory.
-- **Pocket Mode** displays black and ignores normal taps. Hold the exit control for two seconds or use Escape. It leaves the device unlocked. The mobile adapters request a dim display and restore it on exit. Secure locked-phone input has not been demonstrated. Never rely on Pocket Mode as a security lock.
+> [!WARNING]
+> A redirected B can [freeze Rosalina](https://github.com/LumaTeam/Luma3DS/issues/1852). Choose **Pause** before opening the menu on the console. Pocket Pad pauses automatically for the default shortcut sent by the controller. Close the menu with the console’s B button, then choose **Resume**.
 
-## Build and test
+## Make the controls yours
 
-Use Node 24, recent stable Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for the host OS. Linux also needs libudev development headers. Start in the repository root.
+- **Button layout.** Match the letters on the Xbox controller or the physical positions on the 3DS. Remap buttons in the diagram.
+- **Game profiles.** Create or duplicate local profiles and switch between them manually.
+- **Touch shortcuts.** Bind a button to a point on the lower screen. Hold it to maintain contact.
+- **Stick calibration.** Tune dead zones, swap sticks and adjust sensitivity.
+- **Connection details.** Inspect detected input and sent packets. Standard Luma does not acknowledge delivery.
+
+## Compatibility
+
+The Windows development build has been used on a physical console. The [verification matrix](docs/verification.md) tracks the broader test plan. The initial target is an Xbox Series X|S controller and games running in 3DS mode. Native DS and GBA modes are separate. Standard mode uses UDP 4950 on a private network. Do not forward that port.
+
+The [mobile adapters](src-tauri/pad-plugin) and [optional 3DS companion](companion/README.md) are experimental. Desktop releases include neither firmware nor mobile binaries. Pocket Mode leaves the phone unlocked. Secure locked-phone operation remains unverified.
+
+## Development
+
+Install Node 24, Rust stable and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Linux builds also need libudev development headers.
 
 ```sh
 npm ci
 npm run icons
-npm run build
-npm test
-npm run test:ui
 npm run tauri -- dev
 ```
 
-The UI test uses Edge by default. Set BROWSER_CHANNEL=chrome for installed Chrome. Browser preview can exercise the editor but cannot send UDP. Run npm run windows for the NSIS installer and npm run test:windows for a Windows WebView2 smoke test of the release executable. This opens a temporary test process with an isolated in-memory database and sends only to a socket on the same machine. Use npm run tauri -- build --bundles app on a Mac or --bundles deb on Linux.
-
-Android needs JDK 17, the Android SDK and NDK. Set JAVA_HOME, ANDROID_HOME and NDK_HOME. Run npm run tauri -- android init and npm run tauri -- android build --debug --apk --target aarch64. iOS needs macOS, Xcode and signing for a physical device. Run npm run tauri -- ios init then npm run tauri -- ios dev. The Android and iOS adapters use native events, with Kotlin and Swift calling the Rust engine directly. Generated mobile projects are local build artifacts. The CI workflow contains build checks and does not publish releases.
-
-## Verification status
-
-Windows x64 compiled and passed a local native stream test. Tests cover the Rust sender, portable C receiver protocol, UI at three screen sizes and app-level UDP start/stop. They do not replace the [physical test matrix](docs/verification.md). macOS, Linux, Android, iOS and the [experimental console module](companion/README.md) have not been built on this Windows host.
-
-The app follows [Pocket Shelf](https://github.com/O2Hope/pocket-shelf). Standard packet behavior is based on the [Luma receiver](https://github.com/LumaTeam/Luma3DS/blob/v13.5/sysmodules/rosalina/source/input_redirection.c) and [reference client](https://github.com/TuxSH/InputRedirectionClient-Qt). The experimental module targets the exact Luma3DS v13.5 source revision. Native DS and GBA modes are outside the first release.
-
-## Notices
-
-See [Pocket Shelf](docs/licenses/PocketShelf.txt) for the MIT license covering adapted design styles, [UI SDK](docs/licenses/UI-SDK.txt), and the [Nunito](docs/licenses/Nunito.txt) and [Nunito Sans](docs/licenses/NunitoSans.txt) licenses. External dependencies retain their own licenses. This independent project is unaffiliated with Nintendo or Microsoft.
+See [contributing](CONTRIBUTING.md), [build and release notes](docs/releases.md), [security reporting](SECURITY.md) and [third-party notices](THIRD_PARTY.md). The interface follows [Pocket Shelf](https://github.com/O2Hope/pocket-shelf). This independent project is unaffiliated with Nintendo or Microsoft.

@@ -1,0 +1,62 @@
+name: Connection or console problem
+description: InputRedirection, no response, disconnects, stuck buttons or freezes.
+title: "[Connection] "
+labels: [bug, connection]
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Remove network addresses, keys, console identifiers and personal paths. [Report vulnerabilities privately](https://github.com/O2Hope/pocket-pad/security/advisories/new)."
+  - type: input
+    id: version
+    attributes:
+      label: Pocket Pad release tag or commit
+      placeholder: "v0.1.1 or the short commit ID"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Platform, version and architecture
+      placeholder: "Windows 11 x64, Ubuntu 24.04 x64, or macOS on Apple silicon"
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Console and Luma3DS version
+      placeholder: "Original 2DS, Luma3DS v13.5"
+    validations:
+      required: true
+  - type: input
+    id: pad
+    attributes:
+      label: Controller model and connection
+      placeholder: "Xbox Series X|S over Bluetooth"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Receiver
+      options: [Standard Luma3DS, Experimental companion, Unknown]
+    validations:
+      required: true
+  - type: textarea
+    id: network
+    attributes:
+      label: Network and console state
+      description: Describe Wi-Fi or Ethernet, the status shown in Pocket Pad, whether Rosalina was open and which device closed it. Omit addresses.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give the shortest sequence you already observed. Do not deliberately repeat a console freeze.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Include any exact error text after removing sensitive details.
+    validations:
+      required: true

@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf8ff" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>
+      Pocket Pad · Play Nintendo 3DS games with a Bluetooth controller
+    </title>
+    <meta
+      name="description"
+      content="Pair your controller with a computer and play on your Nintendo 3DS over local Wi-Fi. Try button layouts and download Pocket Pad for Windows, macOS or Linux."
+    />
+    <meta
+      property="og:image"
+      content="https://o2hope.github.io/pocket-pad/windows.png"
+    />
+    <script defer src="pad.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"
+          ><img src="icon.svg" width="42" height="42" alt="" />Pocket Pad</a
+        ><a href="https://github.com/O2Hope/pocket-pad">GitHub ↗</a
+        ><a class="button" href="guide.html">User guide</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Play 3DS games<br />with your <em>controller.</em></h1>
+          <p>
+            Pair a Bluetooth controller with your computer. Pocket Pad sends
+            each press over Wi-Fi to your 3DS running Luma3DS.
+          </p>
+          <div class="downloads" id="downloads">
+            <a
+              class="button primary"
+              href="https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-Windows-x64.exe"
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4" /></svg
+              >Download for Windows <small>x64</small></a
+            >
+            <a
+              class="button"
+              href="https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-macOS-x64-beta.dmg"
+              >macOS <small>Intel · Beta</small></a
+            >
+            <a
+              class="button"
+              href="https://github.com/O2Hope/pocket-pad/releases/latest/download/Pocket-Pad-Linux-x64-beta.AppImage"
+              >Linux <small>x64 · Beta</small></a
+            >
+          </div>
+          <div class="note">
+            No extra 3DS app required.
+            <a href="https://github.com/O2Hope/pocket-pad/releases/latest"
+              >Release notes &amp; checksums</a
+            >
+          </div>
+        </div>
+        <section class="demo" aria-label="Interactive mapping example">
+          <div class="bar">
+            <b>Try a button</b>
+            <div class="switch">
+              <button aria-pressed="true">Labels</button
+              ><button aria-pressed="false">Positions</button>
+            </div>
+          </div>
+          <!--start-pad--><svg
+            class="pad"
+            viewBox="0 0 560 360"
+            aria-label="Interactive controller"
+            role="group"
+          >
+            <defs>
+              <linearGradient id="shell" x1="0" y1="0" x2=".2" y2="1">
+                <stop offset="0" stop-color="#fff"></stop>
+                <stop offset="0.3333333333333333" stop-color="#f5fbff"></stop>
+                <stop offset="0.6666666666666666" stop-color="#e0edf7"></stop>
+                <stop offset="1" stop-color="#bfd3e3"></stop>
+              </linearGradient>
+              <linearGradient id="rim" x1="0" y1="0" x2=".2" y2="1">
+                <stop offset="0" stop-color="#dae9f3"></stop>
+                <stop offset="0.5" stop-color="#94aec5"></stop>
+                <stop offset="1" stop-color="#69899e"></stop>
+              </linearGradient>
+              <linearGradient id="dark" x1="0" y1="0" x2=".2" y2="1">
+                <stop offset="0" stop-color="#27405c"></stop>
+                <stop offset="0.5" stop-color="#11283f"></stop>
+                <stop offset="1" stop-color="#0b2036"></stop>
+              </linearGradient>
+              <linearGradient id="knob" x1="0" y1="0" x2=".2" y2="1">
+                <stop offset="0" stop-color="#576f87"></stop>
+                <stop offset="0.5" stop-color="#294157"></stop>
+                <stop offset="1" stop-color="#192e45"></stop>
+              </linearGradient>
+              <linearGradient id="light" x1="0" y1="0" x2=".2" y2="1">
+                <stop offset="0" stop-color="#fff"></stop>
+                <stop offset="0.5" stop-color="#e1edf6"></stop>
+                <stop offset="1" stop-color="#bad0df"></stop>
+              </linearGradient>
+              <pattern
+                id="dots"
+                width="5"
+                height="5"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="1" cy="1" r=".8" fill="#88a9c0"></circle>
+              </pattern>
+              <path
+                id="body"
+                d="M133 60 Q195 60 225 70 Q280 80 335 70 Q365 60 427 60 C482 60 503 96 519 149 Q557 280 524 325 C500 357 470 331 437 296 Q416 270 383 270 H177 Q144 270 123 296 C90 331 60 357 36 325 Q3 280 41 149 C57 96 78 60 133 60Z"
+              ></path>
+            </defs>
+            <use
+              href="#body"
+              fill="url(#rim)"
+              stroke="#6e90a7"
+              stroke-width="2"
+              transform="translate(0 7)"
+            ></use>
+            <use
+              href="#body"
+              fill="url(#shell)"
+              stroke="#abc4d8"
+              stroke-width="2"
+            ></use>
+            <path
+              d="M42 184Q94 218 121 286Q49 367 37 300Q24 244 42 184M518 184Q466 218 439 286Q511 367 523 300Q536 244 518 184"
+              fill="url(#dots)"
+              opacity=".46"
+            ></path>
+            <path
+              d="M49 142Q70 62 142 68Q202 70 227 77M511 142Q490 62 418 68Q358 70 333 77"
+              stroke="white"
+              stroke-width="4"
+              fill="none"
+            ></path>
+            <circle cx="280" cy="107" r="23" fill="url(#rim)"></circle>
+            <circle cx="280" cy="106" r="20" fill="url(#dark)"></circle>
+            <path
+              d="M267 108Q279 96 293 108M272 113Q280 105 288 113"
+              fill="none"
+              stroke="#60defe"
+              stroke-width="3"
+              stroke-linecap="round"
+            ></path>
+            <circle cx="280" cy="117" r="2.2" fill="#60defe"></circle>
+            <rect
+              x="266"
+              y="161"
+              width="28"
+              height="15"
+              rx="7"
+              fill="url(#light)"
+              stroke="#9fb6c8"
+            ></rect>
+            <path d="M275 169h10" stroke="#829eb1" stroke-width="2"></path>
+            <circle cx="204" cy="220" r="47" fill="url(#rim)"></circle>
+            <circle cx="204" cy="221" r="43" fill="url(#dark)"></circle>
+            <path
+              d="M191 181h26v26h26v26h-26v26h-26v-26h-26v-26h26Z"
+              fill="url(#knob)"
+              stroke="#59758b"
+              stroke-width="2"
+            ></path>
+            <g
+              transform="translate(448,170)"
+              role="button"
+              aria-label="Map A"
+              tabindex="0"
+            >
+              <rect
+                x="-18.5"
+                y="-16.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-18.5"
+                y="-18.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo sel"
+                x="-21.5"
+                y="-21.5"
+                width="43"
+                height="43"
+                rx="21.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#91e7a2"
+                font-weight="900"
+                font-size="22"
+              >
+                A
+              </text>
+            </g>
+            <g
+              transform="translate(484,134)"
+              role="button"
+              aria-label="Map B"
+              tabindex="0"
+            >
+              <rect
+                x="-18.5"
+                y="-16.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-18.5"
+                y="-18.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-21.5"
+                y="-21.5"
+                width="43"
+                height="43"
+                rx="21.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#ff8b81"
+                font-weight="900"
+                font-size="22"
+              >
+                B
+              </text>
+            </g>
+            <g
+              transform="translate(412,134)"
+              role="button"
+              aria-label="Map X"
+              tabindex="0"
+            >
+              <rect
+                x="-18.5"
+                y="-16.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-18.5"
+                y="-18.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-21.5"
+                y="-21.5"
+                width="43"
+                height="43"
+                rx="21.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#73cbff"
+                font-weight="900"
+                font-size="22"
+              >
+                X
+              </text>
+            </g>
+            <g
+              transform="translate(448,98)"
+              role="button"
+              aria-label="Map Y"
+              tabindex="0"
+            >
+              <rect
+                x="-18.5"
+                y="-16.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-18.5"
+                y="-18.5"
+                width="37"
+                height="37"
+                rx="18.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-21.5"
+                y="-21.5"
+                width="43"
+                height="43"
+                rx="21.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#ffdb74"
+                font-weight="900"
+                font-size="22"
+              >
+                Y
+              </text>
+            </g>
+            <g
+              transform="translate(135,59)"
+              role="button"
+              aria-label="Map LB"
+              tabindex="0"
+            >
+              <rect
+                x="-44"
+                y="-9.5"
+                width="88"
+                height="23"
+                rx="11.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-44"
+                y="-11.5"
+                width="88"
+                height="23"
+                rx="11.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-47"
+                y="-14.5"
+                width="94"
+                height="29"
+                rx="14.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="white"
+                font-weight="900"
+                font-size="14"
+              >
+                LB
+              </text>
+            </g>
+            <g
+              transform="translate(425,59)"
+              role="button"
+              aria-label="Map RB"
+              tabindex="0"
+            >
+              <rect
+                x="-44"
+                y="-9.5"
+                width="88"
+                height="23"
+                rx="11.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-44"
+                y="-11.5"
+                width="88"
+                height="23"
+                rx="11.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-47"
+                y="-14.5"
+                width="94"
+                height="29"
+                rx="14.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="white"
+                font-weight="900"
+                font-size="14"
+              >
+                RB
+              </text>
+            </g>
+            <g
+              transform="translate(145,28)"
+              role="button"
+              aria-label="Map LT"
+              tabindex="0"
+            >
+              <rect
+                x="-29"
+                y="-9.5"
+                width="58"
+                height="23"
+                rx="11.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-29"
+                y="-11.5"
+                width="58"
+                height="23"
+                rx="11.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-32"
+                y="-14.5"
+                width="64"
+                height="29"
+                rx="14.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="white"
+                font-weight="900"
+                font-size="14"
+              >
+                LT
+              </text>
+            </g>
+            <g
+              transform="translate(415,28)"
+              role="button"
+              aria-label="Map RT"
+              tabindex="0"
+            >
+              <rect
+                x="-29"
+                y="-9.5"
+                width="58"
+                height="23"
+                rx="11.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-29"
+                y="-11.5"
+                width="58"
+                height="23"
+                rx="11.5"
+                fill="url(#knob)"
+                stroke="#1c344e"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-32"
+                y="-14.5"
+                width="64"
+                height="29"
+                rx="14.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="white"
+                font-weight="900"
+                font-size="14"
+              >
+                RT
+              </text>
+            </g>
+            <g
+              transform="translate(232,139)"
+              role="button"
+              aria-label="Map View"
+              tabindex="0"
+            >
+              <rect
+                x="-13.5"
+                y="-11.5"
+                width="27"
+                height="27"
+                rx="13.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-13.5"
+                y="-13.5"
+                width="27"
+                height="27"
+                rx="13.5"
+                fill="url(#light)"
+                stroke="#94aec3"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-16.5"
+                y="-16.5"
+                width="33"
+                height="33"
+                rx="16.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#244567"
+                font-weight="900"
+                font-size="14"
+              >
+                ▣
+              </text>
+            </g>
+            <g
+              transform="translate(328,139)"
+              role="button"
+              aria-label="Map Menu"
+              tabindex="0"
+            >
+              <rect
+                x="-13.5"
+                y="-11.5"
+                width="27"
+                height="27"
+                rx="13.5"
+                fill="#88a2b9"
+              ></rect>
+              <rect
+                x="-13.5"
+                y="-13.5"
+                width="27"
+                height="27"
+                rx="13.5"
+                fill="url(#light)"
+                stroke="#94aec3"
+                stroke-width="1.5"
+              ></rect>
+              <rect
+                class="halo"
+                x="-16.5"
+                y="-16.5"
+                width="33"
+                height="33"
+                rx="16.5"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#244567"
+                font-weight="900"
+                font-size="14"
+              >
+                ☰
+              </text>
+            </g>
+            <g
+              transform="translate(113,134)"
+              role="button"
+              aria-label="Map LS"
+              tabindex="0"
+            >
+              <circle r="44" fill="url(#rim)"></circle>
+              <circle r="40" fill="url(#dark)"></circle>
+              <g transform="translate(0,0)">
+                <circle r="32" cy="3" fill="#061a31"></circle>
+                <circle
+                  r="31"
+                  fill="url(#knob)"
+                  stroke="#6a8295"
+                  stroke-width="2"
+                ></circle>
+                <circle
+                  r="23"
+                  stroke="#869bae"
+                  stroke-width="3"
+                  stroke-dasharray="1 3"
+                  fill="url(#dark)"
+                ></circle>
+                <circle r="20" fill="url(#knob)"></circle>
+              </g>
+              <rect
+                class="halo"
+                x="-46.5"
+                y="-46.5"
+                width="93"
+                height="93"
+                rx="46.5"
+              ></rect>
+            </g>
+            <g
+              transform="translate(352,219)"
+              role="button"
+              aria-label="Map RS"
+              tabindex="0"
+            >
+              <circle r="44" fill="url(#rim)"></circle>
+              <circle r="40" fill="url(#dark)"></circle>
+              <g transform="translate(0,0)">
+                <circle r="32" cy="3" fill="#061a31"></circle>
+                <circle
+                  r="31"
+                  fill="url(#knob)"
+                  stroke="#6a8295"
+                  stroke-width="2"
+                ></circle>
+                <circle
+                  r="23"
+                  stroke="#869bae"
+                  stroke-width="3"
+                  stroke-dasharray="1 3"
+                  fill="url(#dark)"
+                ></circle>
+                <circle r="20" fill="url(#knob)"></circle>
+              </g>
+              <rect
+                class="halo"
+                x="-46.5"
+                y="-46.5"
+                width="93"
+                height="93"
+                rx="46.5"
+              ></rect>
+            </g>
+            <g
+              transform="translate(204,193)"
+              role="button"
+              aria-label="Map ↑"
+              tabindex="0"
+            >
+              <rect
+                class="halo"
+                x="-16"
+                y="-16"
+                width="32"
+                height="32"
+                rx="7"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#c8dce8"
+                font-weight="900"
+                font-size="14"
+              >
+                ↑
+              </text>
+            </g>
+            <g
+              transform="translate(204,247)"
+              role="button"
+              aria-label="Map ↓"
+              tabindex="0"
+            >
+              <rect
+                class="halo"
+                x="-16"
+                y="-16"
+                width="32"
+                height="32"
+                rx="7"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#c8dce8"
+                font-weight="900"
+                font-size="14"
+              >
+                ↓
+              </text>
+            </g>
+            <g
+              transform="translate(177,220)"
+              role="button"
+              aria-label="Map ←"
+              tabindex="0"
+            >
+              <rect
+                class="halo"
+                x="-16"
+                y="-16"
+                width="32"
+                height="32"
+                rx="7"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#c8dce8"
+                font-weight="900"
+                font-size="14"
+              >
+                ←
+              </text>
+            </g>
+            <g
+              transform="translate(231,220)"
+              role="button"
+              aria-label="Map →"
+              tabindex="0"
+            >
+              <rect
+                class="halo"
+                x="-16"
+                y="-16"
+                width="32"
+                height="32"
+                rx="7"
+              ></rect>
+              <text
+                y="1"
+                dominant-baseline="central"
+                text-anchor="middle"
+                fill="#c8dce8"
+                font-weight="900"
+                font-size="14"
+              >
+                →
+              </text>
+            </g></svg
+          ><!--end-pad-->
+          <div class="tray" aria-live="polite">
+            <span>Xbox <b id="from">A</b></span
+            ><svg viewBox="0 0 62 12" width="54" height="16" aria-hidden="true">
+              <path
+                d="M1 6H59M54 1L60 6L54 11"
+                fill="none"
+                stroke="#0089bc"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              /></svg
+            ><span><b id="to">A</b> 3DS</span>
+          </div>
+          <noscript>Enable JavaScript to try the layout switch.</noscript>
+        </section>
+      </section>
+      <section class="start">
+        <div>
+          <h2>From pairing to play</h2>
+          <a href="guide.html">Read the setup guide →</a>
+        </div>
+        <ol>
+          <li>
+            <h3>Pair your gamepad</h3>
+            <p>
+              Use Bluetooth settings on your computer. In Pocket Pad, press a
+              button to see it light up.
+            </p>
+          </li>
+          <li>
+            <h3>Open Rosalina</h3>
+            <p>
+              Press L + Down + Select on your 3DS. Under Miscellaneous options,
+              start InputRedirection and note the IP address.
+            </p>
+          </li>
+          <li>
+            <h3>Connect your 3DS</h3>
+            <p>
+              Close Rosalina with <strong>B on the console</strong> to avoid a
+              freeze. Enter the address in Pocket Pad and start sending.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="details">
+        <a href="windows.png"
+          ><img
+            loading="lazy"
+            src="windows.png"
+            alt="Pocket Pad’s interactive controller and button mapping panel on Windows"
+            width="1150"
+            height="780"
+        /></a>
+        <div>
+          <h2>Save a layout for each game</h2>
+          <p>
+            Match the letters in a game’s prompts or keep the familiar 3DS
+            button positions. Assign a button to a point on the lower screen and
+            tune each stick’s sensitivity.
+          </p>
+          <a href="guide.html#mapping">Explore profiles and touch controls →</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Independent homebrew project · Unaffiliated with Nintendo</span
+      ><a href="https://github.com/O2Hope/pocket-pad/releases">Releases</a
+      ><a href="https://github.com/O2Hope/pocket-pad/issues/new/choose"
+        >Get help</a
+      ><a href="https://o2hope.github.io/pocket-shelf/">Pocket Shelf ↗</a>
+    </footer>
+  </body>
+</html>
