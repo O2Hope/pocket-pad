@@ -1,0 +1,132 @@
+name: Desktop
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bundle: nsis
+            file: Windows-x64.exe
+            ext: exe
+          - os: macos-15-intel
+            bundle: dmg
+            file: macOS-x64-beta.dmg
+            ext: dmg
+          - os: ubuntu-22.04
+            bundle: appimage
+            file: Linux-x64-beta.AppImage
+            ext: AppImage
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libudev-dev libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libarchive-tools libfuse2 xvfb
+      - run: npm ci
+      - run: npm run icons
+      - name: Set package version for this run
+        shell: bash
+        run: node -e "const fs=require('node:fs'),p='src-tauri/tauri.conf.json',c=require('./'+p); c.version='0.1.'+process.env.GITHUB_RUN_NUMBER; fs.writeFileSync(p,JSON.stringify(c))"
+      - if: runner.os == 'Windows'
+        run: npm run test:ui
+      - run: cargo test --locked --features receiver-test --manifest-path src-tauri/Cargo.toml
+      - if: runner.os == 'macOS'
+        run: echo 'APPLE_SIGNING_IDENTITY=-' >> "$GITHUB_ENV"
+      - name: Build desktop package
+        run: npm run tauri -- build --bundles ${{ matrix.bundle }}
+      - name: Stage download
+        shell: bash
+        run: |
+          mkdir downloads
+          cp src-tauri/target/release/bundle/${{ matrix.bundle }}/*.${{ matrix.ext }} downloads/Pocket-Pad-${{ matrix.file }}
+      - name: Verify disk image and launch packaged app
+        if: runner.os == 'macOS'
+        run: |
+          dmg=$(echo downloads/*.dmg)
+          hdiutil verify "$dmg"
+          volume="$RUNNER_TEMP/PocketPad"
+          hdiutil attach -readonly -nobrowse -mountpoint "$volume" "$dmg"
+          trap 'hdiutil detach "$volume"' EXIT
+          app="$volume/Pocket Pad.app"
+          codesign --verify --deep "$app"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          "$app/Contents/MacOS/$exe" &
+          pid=$!
+          sleep 8
+          kill -0 "$pid"
+          kill "$pid"
+          wait "$pid" || true
+      - name: Check AppImage startup
+        if: runner.os == 'Linux'
+        run: |
+          chmod +x downloads/*.AppImage
+          status=0
+          xvfb-run -a timeout 15s downloads/*.AppImage --appimage-extract-and-run || status=$?
+          test "$status" = 124
+      - name: Check Windows installer and startup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem downloads/*.exe).FullName
+          $dest = Join-Path $env:RUNNER_TEMP 'PadTest'
+          $setup = Start-Process -FilePath $installer -ArgumentList '/S',"/D=$dest" -PassThru -Wait -WindowStyle Hidden
+          if ($setup.ExitCode -ne 0) { throw "Installation failed" }
+          $app = Start-Process -FilePath "$dest/pocket-pad.exe" -WindowStyle Hidden -PassThru
+          Start-Sleep -Seconds 8
+          if ($app.HasExited) { throw "App exited unexpectedly" }
+          Stop-Process -Id $app.Id
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.bundle }}
+          path: downloads/*
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: downloads
+          merge-multiple: true
+      - name: Publish verified desktop builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        working-directory: downloads
+        run: |
+          test -s Pocket-Pad-Windows-x64.exe
+          test -s Pocket-Pad-macOS-x64-beta.dmg
+          test -s Pocket-Pad-Linux-x64-beta.AppImage
+          sha256sum Pocket-Pad-* > SHA256SUMS
+          tag="v0.1.$GITHUB_RUN_NUMBER"
+          if gh release view "$tag" --json isDraft --jq .isDraft > "$RUNNER_TEMP/draft"; then
+            test "$(cat "$RUNNER_TEMP/draft")" = true || exit 0
+            gh release upload "$tag" --clobber Pocket-Pad-* SHA256SUMS
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --draft --title "Pocket Pad $tag" --notes "Desktop build of $GITHUB_SHA. Windows x64, macOS Intel (beta) and Linux x64 (beta). Packages have no publisher certificate. Use the physical B button on your 3DS to close Rosalina before sending input. [Setup guide](https://o2hope.github.io/pocket-pad/guide.html). Console hardware tests are separate from CI." Pocket-Pad-* SHA256SUMS
+          fi
+          latest=false
+          if [[ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]; then latest=true; fi
+          gh release edit "$tag" --draft=false --latest="$latest"

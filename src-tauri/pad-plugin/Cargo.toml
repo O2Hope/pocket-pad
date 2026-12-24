@@ -1,0 +1,10 @@
+[package]
+name="tauri-plugin-pad"
+version="0.1.0"
+edition="2021"
+links="tauri-plugin-pad"
+[dependencies]
+tauri='2'
+serde_json='1'
+[build-dependencies]
+tauri-plugin={version="2",features=["build"]}

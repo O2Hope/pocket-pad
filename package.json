@@ -1,0 +1,41 @@
+{
+  "name": "pocket-pad",
+  "version": "0.1.0",
+  "description": "Local gamepad bridge for Nintendo 3DS",
+  "private": true,
+  "scripts": {
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml --features receiver-test",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri",
+    "test:ui": "npm run build && node ui-test.mjs",
+    "test:windows": "node windows-test.mjs",
+    "icons": "tauri icon icon.svg",
+    "windows": "tauri build --bundles nsis"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/nunito": "5.3.1",
+    "@fontsource-variable/nunito-sans": "5.3.1",
+    "@tauri-apps/api": "2.13.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "lucide-react": "1.95.0",
+    "motion": "15.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

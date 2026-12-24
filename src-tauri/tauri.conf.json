@@ -1,0 +1,37 @@
+{
+  "productName": "Pocket Pad",
+  "version": "0.1.0",
+  "identifier": "app.pocketpad.remote",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Pocket Pad",
+        "width": 1150,
+        "height": 780,
+        "minWidth": 360,
+        "minHeight": 570
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "iOS": { "minimumSystemVersion": "16.0" },
+    "android": { "minSdkVersion": 30 },
+    "active": true,
+    "targets": ["nsis", "app", "dmg", "deb"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ]
+  }
+}
